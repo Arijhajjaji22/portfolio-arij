@@ -1,0 +1,1344 @@
+---
+const stats = [
+  { emoji: "☕", num: 847, label: "Coffees this year", tip: "Each one a feature shipped", color: "#22d3ee", rgb: "34,211,238" },
+  { emoji: "🐛", num: 2341, label: "Bugs fixed (probably)", tip: "The other 3,000 are in production", color: "#a78bfa", rgb: "167,139,250" },
+  { emoji: "⌨️", num: 127439, label: "Lines of code", tip: "Comments not included", color: "#60a5fa", rgb: "96,165,250" },
+  { emoji: "🐳", num: 1203, label: "Docker containers", tip: "Same one relaunched 800 times", color: "#2dd4bf", rgb: "45,212,191" },
+  { emoji: "🤝", num: 247, label: "'Works on my machine'", tip: "It really did though", color: "#f472b6", rgb: "244,114,182" },
+  { emoji: "🌙", num: 89, label: "Midnight commits", tip: "Best code after midnight", color: "#fbbf24", rgb: "251,191,36" }
+];
+const maxStat = Math.max(...stats.map(s => s.num));
+---
+
+<section class="rl" id="rl-section">
+  <!-- ═══ BACKGROUND (Skills-style) ═══ -->
+  <div class="rl-bg" aria-hidden="true">
+    <div class="rl-grid"></div>
+    <div class="rl-aurora rl-a1"></div>
+    <div class="rl-aurora rl-a2"></div>
+    <div class="rl-aurora rl-a3"></div>
+    <div id="rl-particles"></div>
+    <div class="rl-glow" id="rl-glow"></div>
+    <div class="rl-rays">
+      {Array.from({length: 8}).map((_, i) => <span class="rl-ray" style={`--ri:${i}`} />)}
+    </div>
+    <div class="rl-noise"></div>
+  </div>
+
+  <div class="rl-wrap">
+    <header class="rl-head">
+      <div class="rl-eyebrow">
+        <span class="rl-eyebrow-line"></span>
+        <span class="rl-pill">
+          <span class="rl-pdot"></span>
+          FUN METRICS
+        </span>
+        <span class="rl-eyebrow-line rl-eyebrow-line--right"></span>
+      </div>
+
+      <h2 class="rl-h2">
+        <span class="rl-h2-light">Numbers that</span>
+        <span class="rl-h2-bold">Tell Stories</span>
+      </h2>
+
+      <p class="rl-sub">The quantified chaos of building software every day</p>
+
+      <div class="rl-head-decoration" aria-hidden="true">
+        <span class="rl-head-line"></span>
+        <span class="rl-head-diamond"></span>
+        <span class="rl-head-line"></span>
+      </div>
+    </header>
+
+    <div class="rl-stage">
+      <!-- Orbit rings like skills section -->
+      <div class="rl-orbit rl-orbit-1" aria-hidden="true"></div>
+      <div class="rl-orbit rl-orbit-2" aria-hidden="true"></div>
+      <div class="rl-orbit-glow" aria-hidden="true"></div>
+
+      <div class="rl-drum" id="rl-drum">
+        {stats.map((s, i) => (
+          <button
+            class="rl-card"
+            data-i={i}
+            data-slot="x"
+            data-rgb={s.rgb}
+            style={`--c:${s.color};--rgb:${s.rgb};--delay:${i * 0.08}s`}
+            aria-label={s.label}
+          >
+            <div class="rl-card-shine" aria-hidden="true"></div>
+            <div class="rl-card-border-glow" aria-hidden="true"></div>
+            <div class="rl-accent"></div>
+            <div class="rl-body">
+              <div class="rl-row-top">
+                <div class="rl-ebox">
+                  <div class="rl-ebox-glow" aria-hidden="true"></div>
+                  <div class="rl-ebox-ring" aria-hidden="true"></div>
+                  <span class="rl-emoji">{s.emoji}</span>
+                </div>
+                <div class="rl-meta">
+                  <span class="rl-lbl">{s.label}</span>
+                  <span class="rl-tag">{["FUEL", "DEBUG", "OUTPUT", "DEPLOY", "CLASSIC", "NOCTURNAL"][i]}</span>
+                </div>
+                <span class="rl-idx">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div class="rl-row-mid">
+                <div class="rl-num-wrap">
+                  <span class="rl-num" data-target={s.num}>0</span>
+                  <span class="rl-num-suffix">{["cups", "squashed", "written", "launched", "times", "pushes"][i]}</span>
+                </div>
+                <div class="rl-prog">
+                  <div class="rl-track">
+                    <div class="rl-fill" data-pct={Math.max(10, Math.round((s.num / maxStat) * 100))}></div>
+                    <div class="rl-fill-glow" data-pct={Math.max(10, Math.round((s.num / maxStat) * 100))}></div>
+                  </div>
+                  <span class="rl-pct">0%</span>
+                </div>
+              </div>
+              <div class="rl-row-bottom">
+                <p class="rl-tip">
+                  <span class="rl-tip-icon">���</span>
+                  {s.tip}
+                </p>
+                <div class="rl-status">
+                  <span class="rl-status-dot"></span>
+                  <span class="rl-status-text">LIVE</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Enhanced Nav -->
+    <div class="rl-controls">
+      <button class="rl-arrow rl-arrow-up" id="rl-arrow-up" aria-label="Previous stat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18,15 12,9 6,15"/></svg>
+      </button>
+
+      <nav class="rl-nav" id="rl-nav" aria-label="Stats">
+        {stats.map((s, i) => (
+          <button class="rl-dot" data-i={i} style={`--c:${s.color};--rgb:${s.rgb}`} aria-label={s.label}>
+            <span class="rl-dot-emoji">{s.emoji}</span>
+            <span class="rl-dot-ring"></span>
+          </button>
+        ))}
+      </nav>
+
+      <button class="rl-arrow rl-arrow-down" id="rl-arrow-down" aria-label="Next stat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+      </button>
+    </div>
+
+    <!-- Counter -->
+    <div class="rl-counter">
+      <span class="rl-counter-current" id="rl-counter">01</span>
+      <span class="rl-counter-div">/</span>
+      <span class="rl-counter-total">06</span>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ════════════════════════════════════════════════════════
+   VARIABLES & BASE
+════════════════════════════════════════════════════════ */
+.rl {
+  --bg-dark: #030307;
+  --text-white: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.22);
+  --border-light: rgba(255, 255, 255, 0.08);
+
+  position: relative;
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+  background: var(--bg-dark);
+  isolation: isolate;
+}
+
+.rl-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ════════════════════════════════════════════════════════
+   BACKGROUND — Skills-style enhanced
+════════════════════════════════════════════════════════ */
+.rl-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rl-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.018) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.rl-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: rl-aurora-float 18s ease-in-out infinite alternate;
+}
+
+.rl-a1 {
+  width: 550px;
+  height: 550px;
+  top: -180px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.06) 0%, transparent 60%);
+}
+
+.rl-a2 {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.07) 0%, transparent 60%);
+  animation-delay: -8s;
+  animation-direction: alternate-reverse;
+}
+
+.rl-a3 {
+  width: 400px;
+  height: 400px;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.04) 0%, transparent 60%);
+  animation-delay: -14s;
+}
+
+@keyframes rl-aurora-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -25px) scale(1.08); }
+}
+
+.rl-noise {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+#rl-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.rl-particle {
+  position: absolute;
+  width: 1.5px;
+  height: 1.5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: rl-particle-rise linear infinite;
+}
+
+@keyframes rl-particle-rise {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  15% { opacity: 0.2; }
+  85% { opacity: 0.05; }
+  100% { opacity: 0; transform: translateY(-80px) scale(0); }
+}
+
+.rl-glow {
+  --rgb: 34, 211, 238;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--rgb), 0.07), transparent 55%);
+  filter: blur(60px);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.7;
+}
+
+.rl-rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rl-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 200px;
+  transform-origin: bottom center;
+  transform: rotate(calc(var(--ri) * 45deg));
+  background: linear-gradient(0deg, rgba(var(--rgb, 34, 211, 238), 0.05), transparent);
+  opacity: 0;
+  animation: rl-rayPulse 7s ease-in-out infinite;
+  animation-delay: calc(var(--ri) * 0.8s);
+}
+
+@keyframes rl-rayPulse {
+  0%, 100% { opacity: 0; height: 0; }
+  40% { opacity: 0.3; height: 200px; }
+  80% { opacity: 0; height: 300px; }
+}
+
+/* ════════════════════════════════════════════════════════
+   HEADER — Enhanced
+════════════════════════════════════════════════════════ */
+.rl-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.rl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.rl-eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4));
+}
+
+.rl-eyebrow-line--right {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.4), transparent);
+}
+
+.rl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 100px;
+  background: rgba(34, 211, 238, 0.04);
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  backdrop-filter: blur(10px);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(34, 211, 238, 0.65);
+}
+
+.rl-pdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee, 0 0 20px rgba(34, 211, 238, 0.3);
+  animation: rl-dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes rl-dotPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #22d3ee, 0 0 20px rgba(34, 211, 238, 0.3); }
+  50% { opacity: 0.3; box-shadow: 0 0 4px #22d3ee; }
+}
+
+.rl-h2 {
+  margin: 0 0 0.6rem;
+  line-height: 1.08;
+}
+
+.rl-h2-light {
+  display: block;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  animation: rl-fadeIn 0.7s ease both;
+}
+
+.rl-h2-bold {
+  display: block;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #67e8f9 0%, #818cf8 40%, #f472b6 80%, #fbbf24 100%);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    rl-fadeIn 0.7s ease 0.1s both,
+    rl-gradientMove 8s ease-in-out infinite;
+}
+
+@keyframes rl-fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rl-gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.rl-sub {
+  margin: 0 auto;
+  max-width: 32ch;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.7;
+  animation: rl-fadeIn 0.7s ease 0.2s both;
+}
+
+.rl-head-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.2rem;
+}
+
+.rl-head-line {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+.rl-head-diamond {
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(45deg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE & ORBITS
+════════════════════════════════════════════════════════ */
+.rl-stage {
+  position: relative;
+}
+
+.rl-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.rl-orbit-1 {
+  width: 380px;
+  height: 380px;
+  animation: rl-orbitRotate 30s linear infinite;
+}
+
+.rl-orbit-2 {
+  width: 560px;
+  height: 560px;
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.04);
+  animation: rl-orbitRotate 45s linear infinite reverse;
+}
+
+.rl-orbit-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.035) 0%, transparent 65%);
+  filter: blur(25px);
+  animation: rl-glowBreathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rl-orbitRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rl-glowBreathe {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* ════════════════════════════════════════════════════════
+   DRUM
+════════════════════════════════════════════════════════ */
+.rl-drum {
+  --cw: min(460px, 90vw);
+  --ch: 210px;
+  position: relative;
+  height: 500px;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+
+/* ════════════════════════════════════════════════════════
+   CARDS — Heavily Enhanced
+════════════════════════════════════════════════════════ */
+.rl-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--ch) / -2);
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+  will-change: transform, opacity;
+}
+
+.rl-card[data-slot="c"]  { transform: translateZ(0) rotateX(0deg) scale(1); opacity: 1; z-index: 10; filter: brightness(1); }
+.rl-card[data-slot="u1"] { transform: translateY(-125px) rotateX(32deg) translateZ(-60px) scale(0.82); opacity: 0.3; z-index: 5; filter: brightness(0.45) saturate(0.5); }
+.rl-card[data-slot="d1"] { transform: translateY(125px) rotateX(-32deg) translateZ(-60px) scale(0.82); opacity: 0.3; z-index: 5; filter: brightness(0.45) saturate(0.5); }
+.rl-card[data-slot="u2"] { transform: translateY(-205px) rotateX(55deg) translateZ(-140px) scale(0.64); opacity: 0.07; z-index: 2; filter: brightness(0.22) saturate(0.25); pointer-events: none; }
+.rl-card[data-slot="d2"] { transform: translateY(205px) rotateX(-55deg) translateZ(-140px) scale(0.64); opacity: 0.07; z-index: 2; filter: brightness(0.22) saturate(0.25); pointer-events: none; }
+.rl-card[data-slot="x"]  { transform: translateZ(-250px) scale(0.25); opacity: 0; z-index: 0; pointer-events: none; }
+
+/* Card Shine — Top edge light sweep */
+.rl-card-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 30;
+  background: linear-gradient(90deg, transparent, var(--c), rgba(var(--rgb), 0.3), transparent);
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+.rl-card[data-slot="c"] .rl-card-shine {
+  opacity: 1;
+  animation: rl-shineSlide 3.5s linear infinite;
+}
+
+@keyframes rl-shineSlide {
+  0% { transform: translateX(-60%); opacity: 0.2; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(80%); opacity: 0.2; }
+}
+
+/* Card Border Glow */
+.rl-card-border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(var(--rgb), 0.15), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rl-card[data-slot="c"] .rl-card-border-glow {
+  opacity: 1;
+}
+
+/* Accent line */
+.rl-accent {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+  opacity: 0.5;
+  z-index: 5;
+  transition: opacity 0.4s ease;
+}
+
+.rl-card[data-slot="c"] .rl-accent {
+  opacity: 0.9;
+  box-shadow: 0 0 15px rgba(var(--rgb), 0.3);
+}
+
+/* ════════════════════════════════════════════════════════
+   CARD BODY — Major Enhancement
+════════════════════════════════════════════════════════ */
+.rl-body {
+  position: relative;
+  height: 100%;
+  padding: 1.3rem 1.5rem;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(168deg, rgba(var(--rgb), 0.07), transparent 40%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -15px 30px rgba(0, 0, 0, 0.1);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s ease,
+    transform 0.15s ease-out;
+}
+
+.rl-card[data-slot="c"] .rl-body {
+  border-color: rgba(var(--rgb), 0.22);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(var(--rgb), 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 35px rgba(var(--rgb), 0.03);
+  animation: rl-cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes rl-cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.rl-card[data-slot="c"]:hover .rl-body {
+  border-color: rgba(var(--rgb), 0.32);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(var(--rgb), 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 40px rgba(var(--rgb), 0.05);
+}
+
+/* Scan line */
+.rl-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, rgba(var(--rgb), 0.25) 50%, transparent 92%);
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rl-card[data-slot="c"] .rl-body::before {
+  opacity: 1;
+  animation: rl-scan 3.6s ease-in-out infinite;
+}
+
+/* Rotating conic border */
+.rl-body::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--ba, 0deg), transparent 50%, rgba(var(--rgb), 0.22) 72%, transparent 92%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 25;
+  animation: rl-borderSpin 5.5s linear infinite;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.rl-card[data-slot="c"] .rl-body::after {
+  opacity: 1;
+}
+
+/* ════════════════════════════════════════════════════════
+   CARD CONTENT
+════════════════════════════════════════════════════════ */
+
+/* Top Row */
+.rl-row-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.rl-ebox {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.35s ease;
+  z-index: 1;
+}
+
+.rl-ebox-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--rgb), 0.15), transparent 65%);
+  animation: rl-ebox-breathe 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rl-ebox-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.2; }
+}
+
+.rl-ebox-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--rgb), 0.2);
+  background: linear-gradient(180deg, rgba(var(--rgb), 0.12), rgba(var(--rgb), 0.04));
+}
+
+.rl-card[data-slot="c"]:hover .rl-ebox {
+  transform: scale(1.08);
+}
+
+.rl-card[data-slot="c"]:hover .rl-ebox-ring {
+  border-color: rgba(var(--rgb), 0.3);
+  box-shadow: 0 0 20px rgba(var(--rgb), 0.12);
+}
+
+.rl-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 6px rgba(var(--rgb), 0.25));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rl-card[data-slot="c"]:hover .rl-emoji {
+  transform: scale(1.12) translateY(-1px);
+}
+
+.rl-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.rl-lbl {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.rl-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 7px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c);
+  opacity: 0.6;
+}
+
+.rl-idx {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.45rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  align-self: flex-start;
+}
+
+/* Mid Row */
+.rl-row-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.rl-num-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.rl-num {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: white;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  transition: text-shadow 0.4s ease;
+}
+
+.rl-card[data-slot="c"]:hover .rl-num {
+  text-shadow: 0 0 28px rgba(var(--rgb), 0.15);
+}
+
+.rl-num-suffix {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--rgb), 0.35);
+}
+
+.rl-prog {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rl-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  overflow: hidden;
+}
+
+.rl-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c), rgba(var(--rgb), 0.4));
+  box-shadow: 0 0 8px rgba(var(--rgb), 0.25);
+  transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.rl-fill-glow {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 0%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(var(--rgb), 0.15));
+  filter: blur(4px);
+  transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.rl-pct {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(var(--rgb), 0.55);
+  min-width: 30px;
+  text-align: right;
+  transition: color 0.5s ease;
+}
+
+/* Bottom Row */
+.rl-row-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+  z-index: 2;
+}
+
+.rl-tip {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.2);
+  line-height: 1.4;
+  font-style: italic;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.rl-card[data-slot="c"] .rl-tip {
+  opacity: 1;
+  transform: none;
+}
+
+.rl-tip-icon {
+  font-size: 0.7rem;
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.rl-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transform: translateX(5px);
+  transition: all 0.4s ease;
+}
+
+.rl-card[data-slot="c"] .rl-status {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rl-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 6px rgba(var(--rgb), 0.8);
+  animation: rl-statusBlink 2s ease-in-out infinite;
+}
+
+@keyframes rl-statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.rl-status-text {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 7px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(var(--rgb), 0.5);
+}
+
+/* ════════════════════════════════════════════════════════
+   CONTROLS
+════════════════════════════════════════════════════════ */
+.rl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+
+.rl-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 10, 18, 0.55);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.6);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.rl-arrow:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(20, 20, 30, 0.7);
+  color: white;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.1);
+  transform: scale(1.08);
+}
+
+.rl-arrow:active {
+  transform: scale(0.95);
+}
+
+/* Nav dots */
+.rl-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.rl-dot {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  opacity: 0.35;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rl-dot:hover {
+  opacity: 0.65;
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.rl-dot.on {
+  opacity: 1;
+  background: rgba(var(--rgb), 0.1);
+  border-color: var(--c);
+  box-shadow: 0 0 16px rgba(var(--rgb), 0.12);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.rl-dot-emoji {
+  font-size: 0.8rem;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.rl-dot.on .rl-dot-emoji {
+  transform: scale(1.1);
+}
+
+.rl-dot-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  border: 1.5px solid var(--c);
+  opacity: 0;
+  transform: scale(1.1);
+  transition: all 0.35s ease;
+}
+
+.rl-dot.on .rl-dot-ring {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+/* Counter */
+.rl-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 1.2rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.rl-counter-current {
+  color: #22d3ee;
+  font-weight: 600;
+  min-width: 16px;
+  text-align: center;
+  transition: color 0.4s ease;
+}
+
+.rl-counter-div {
+  opacity: 0.35;
+}
+
+/* ════════════════════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════════════════════ */
+@property --ba {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rl-borderSpin {
+  from { --ba: 0deg; }
+  to { --ba: 360deg; }
+}
+
+@keyframes rl-scan {
+  0%, 100% { top: -2px; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  96% { top: calc(100% + 2px); opacity: 0; }
+}
+
+/* ════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .rl {
+    padding: 4rem 0 3rem;
+  }
+
+  .rl-head {
+    margin-bottom: 2rem;
+  }
+
+  .rl-drum {
+    --cw: min(340px, 92vw);
+    --ch: 195px;
+    height: 400px;
+  }
+
+  .rl-card[data-slot="u1"] { transform: translateY(-105px) rotateX(28deg) translateZ(-45px) scale(0.83); }
+  .rl-card[data-slot="d1"] { transform: translateY(105px) rotateX(-28deg) translateZ(-45px) scale(0.83); }
+  .rl-card[data-slot="u2"],
+  .rl-card[data-slot="d2"] { opacity: 0; }
+
+  .rl-body {
+    padding: 1.05rem 1.1rem;
+    border-radius: 18px;
+  }
+
+  .rl-num { font-size: 1.9rem; }
+  .rl-ebox { width: 40px; height: 40px; border-radius: 12px; }
+  .rl-emoji { font-size: 1.05rem; }
+  .rl-lbl { font-size: 0.74rem; }
+  .rl-dot { width: 30px; height: 30px; border-radius: 8px; }
+  .rl-dot-emoji { font-size: 0.7rem; }
+  .rl-arrow { width: 34px; height: 34px; }
+  .rl-rays { display: none; }
+  .rl-orbit { display: none; }
+
+  .rl-eyebrow-line { width: 18px; }
+  .rl-head-decoration { margin-top: 0.8rem; }
+  .rl-head-line { width: 25px; }
+}
+
+@media (max-width: 380px) {
+  .rl-drum {
+    --cw: min(300px, 94vw);
+    --ch: 185px;
+    height: 370px;
+  }
+
+  .rl-body { padding: 0.9rem 0.95rem; }
+  .rl-num { font-size: 1.65rem; }
+  .rl-row-top { gap: 0.5rem; margin-bottom: 0.8rem; }
+  .rl-ebox { width: 36px; height: 36px; }
+  .rl-lbl { font-size: 0.68rem; }
+  .rl-tip { font-size: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<script is:inline>
+(() => {
+  const drum = document.getElementById("rl-drum");
+  if (!drum) return;
+
+  const cards = [...drum.querySelectorAll(".rl-card")];
+  const dots = [...document.querySelectorAll("#rl-nav .rl-dot")];
+  const glow = document.getElementById("rl-glow");
+  const rays = document.querySelectorAll(".rl-ray");
+  const counterEl = document.getElementById("rl-counter");
+  const arrowUp = document.getElementById("rl-arrow-up");
+  const arrowDown = document.getElementById("rl-arrow-down");
+  const particlesRoot = document.getElementById("rl-particles");
+
+  const n = cards.length;
+  let active = 0;
+  let timer = null;
+
+  const ease = t => 1 - (1 - t) ** 4;
+  const slots = { 0: "c", 1: "d1", "-1": "u1", 2: "d2", "-2": "u2" };
+
+  function slot(i) {
+    let d = ((i - active) % n + n) % n;
+    if (d > n / 2) d -= n;
+    return slots[d] || "x";
+  }
+
+  function animNum(el, tgt) {
+    let t0 = null;
+    const go = ts => {
+      if (!t0) t0 = ts;
+      const p = Math.min((ts - t0) / 1500, 1);
+      el.textContent = Math.floor(tgt * ease(p)).toLocaleString();
+      if (p < 1) requestAnimationFrame(go);
+      else el.textContent = tgt.toLocaleString();
+    };
+    requestAnimationFrame(go);
+  }
+
+  function update() {
+    cards.forEach((c, i) => {
+      const s = slot(i);
+      const was = c.dataset.slot;
+      c.dataset.slot = s;
+
+      if (s === "c" && was !== "c") {
+        // Animate number
+        const numEl = c.querySelector(".rl-num");
+        animNum(numEl, +numEl.dataset.target);
+
+        // Animate fill bar
+        const fill = c.querySelector(".rl-fill");
+        const fillGlow = c.querySelector(".rl-fill-glow");
+        const pct = +fill.dataset.pct;
+        fill.style.width = "0%";
+        if (fillGlow) fillGlow.style.width = "0%";
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          fill.style.width = pct + "%";
+          if (fillGlow) fillGlow.style.width = pct + "%";
+        }));
+
+        // Animate percentage text
+        const pctEl = c.querySelector(".rl-pct");
+        let t0 = null;
+        const go = ts => {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / 1200, 1);
+          pctEl.textContent = Math.floor(pct * ease(p)) + "%";
+          if (p < 1) requestAnimationFrame(go);
+          else pctEl.textContent = pct + "%";
+        };
+        requestAnimationFrame(go);
+      }
+    });
+
+    // Dots
+    dots.forEach((d, i) => d.classList.toggle("on", i === active));
+
+    // Update glow & rays color
+    const rgb = cards[active].dataset.rgb;
+    if (glow) glow.style.setProperty("--rgb", rgb);
+    rays.forEach(r => r.style.setProperty("--rgb", rgb));
+
+    // Counter
+    if (counterEl) {
+      counterEl.textContent = String(active + 1).padStart(2, "0");
+      const color = cards[active].style.getPropertyValue("--c");
+      if (color) counterEl.style.color = color;
+    }
+  }
+
+  function goTo(i) {
+    active = ((i % n) + n) % n;
+    update();
+  }
+
+  function next() { goTo(active + 1); }
+  function prev() { goTo(active - 1); }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(next, 4500);
+  }
+
+  // Event listeners
+  cards.forEach(c => c.addEventListener("click", () => { goTo(+c.dataset.i); startAuto(); }));
+  dots.forEach(d => d.addEventListener("click", () => { goTo(+d.dataset.i); startAuto(); }));
+
+  if (arrowUp) arrowUp.addEventListener("click", () => { prev(); startAuto(); });
+  if (arrowDown) arrowDown.addEventListener("click", () => { next(); startAuto(); });
+
+  drum.addEventListener("mouseenter", () => clearInterval(timer));
+  drum.addEventListener("mouseleave", startAuto);
+
+  // Touch support
+  let touchStartY = 0;
+  drum.addEventListener("touchstart", e => {
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+
+  drum.addEventListener("touchend", e => {
+    const delta = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(delta) > 50) {
+      delta < 0 ? next() : prev();
+      startAuto();
+    }
+  }, { passive: true });
+
+  // Keyboard
+  window.addEventListener("keydown", e => {
+    const section = document.getElementById("rl-section");
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.top > window.innerHeight || rect.bottom < 0) return;
+
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { next(); startAuto(); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { prev(); startAuto(); }
+  });
+
+  // 3D tilt on hover
+  if (matchMedia("(hover:hover)").matches) {
+    cards.forEach(c => {
+      c.addEventListener("mousemove", e => {
+        if (c.dataset.slot !== "c") return;
+        const r = c.getBoundingClientRect();
+        const b = c.querySelector(".rl-body");
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        b.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.015)`;
+      });
+      c.addEventListener("mouseleave", () => {
+        c.querySelector(".rl-body").style.transform = "";
+      });
+    });
+  }
+
+  // Particles
+  if (particlesRoot) {
+    const positions = [
+      [6, 15], [18, 55], [30, 25], [42, 75], [55, 20],
+      [67, 60], [78, 12], [85, 45], [12, 80], [35, 40],
+      [60, 85], [90, 30], [25, 50], [50, 10], [72, 68],
+      [8, 42], [45, 58], [82, 72]
+    ];
+
+    positions.forEach(([x, y], i) => {
+      const p = document.createElement("span");
+      p.className = "rl-particle";
+      p.style.cssText = `
+        left: ${x}%;
+        top: ${y}%;
+        animation-duration: ${16 + Math.random() * 12}s;
+        animation-delay: -${i * 1.1}s;
+        width: ${1 + Math.random()}px;
+        height: ${1 + Math.random()}px;
+      `;
+      particlesRoot.appendChild(p);
+    });
+  }
+
+  // Intersection Observer
+  new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    goTo(0);
+    startAuto();
+  }, { threshold: 0.2 }).observe(drum);
+})();
+</script>
